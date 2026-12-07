@@ -54,6 +54,10 @@ ships no key and takes a `timezoneResolver` instead; this page passes one.
 `nginx:stable-alpine` behind Traefik, public with no auth and a per-IP rate limit —
 the same shape as `~/csillag`.
 
+Traefik also sends an enforced Content-Security-Policy (see `docker-compose.yml`);
+the inline script in `html/index.html` is allowed by its sha256 hash, so a change
+to that script needs the hash updated there.
+
 ```bash
 npm run assemble
 tar czf - html nginx.conf docker-compose.yml \

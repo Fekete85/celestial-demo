@@ -25,11 +25,19 @@ services:
       - "traefik.http.middlewares.celestial-rl.ratelimit.average=60"
       - "traefik.http.middlewares.celestial-rl.ratelimit.period=1m"
       - "traefik.http.middlewares.celestial-rl.ratelimit.burst=40"
+      # Content-Security-Policy, enforced (not Report-Only).
+      # The sha256 in script-src is the hash of the one inline <script> in
+      # html/index.html. ANY change to that script, even whitespace, gives a
+      # new hash and the browser will refuse to run it: recompute it (the
+      # script body, `openssl dgst -sha256 -binary | base64`) and update this
+      # line in the same change. Moving the script into a file would make the
+      # hash unnecessary. api.blackit.hu is the tz service ("My sky now").
+      - "traefik.http.middlewares.csp-celestial.headers.contentSecurityPolicy=default-src 'none'; script-src 'self' 'sha256-Hh7RxFRKXCGYAq9qhq2KZXmmTqqpsZ1xi7KB8VuMiGY=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.blackit.hu https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
       - "traefik.http.routers.celestial.rule=Host(`celestial.blackit.hu`)"
       - "traefik.http.routers.celestial.entrypoints=websecure"
       - "traefik.http.routers.celestial.tls=true"
       - "traefik.http.routers.celestial.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.celestial.middlewares=security-headers@docker,celestial-rl@docker"
+      - "traefik.http.routers.celestial.middlewares=security-headers@docker,celestial-rl@docker,csp-celestial@docker"
       - "traefik.http.services.celestial.loadbalancer.server.port=80"
 
 networks:
