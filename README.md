@@ -51,7 +51,7 @@ ships no key and takes a `timezoneResolver` instead; this page passes one.
 
 ## Deployment
 
-`nginx:1.27-alpine` behind Traefik, public with no auth and a per-IP rate limit —
+`nginx:stable-alpine` behind Traefik, public with no auth and a per-IP rate limit —
 the same shape as `~/csillag`.
 
 ```bash

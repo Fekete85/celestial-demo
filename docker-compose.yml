@@ -6,7 +6,7 @@
 
 services:
   celestial:
-    image: nginx:1.27-alpine
+    image: nginx:stable-alpine
     container_name: celestial
     restart: unless-stopped
     environment:
